@@ -1,0 +1,76 @@
+-- ==========================================================
+-- REY HUB - AUTO MARSHMALLOW (RAINBOW EDITION)
+-- ==========================================================
+
+local Material = loadstring(game:HttpGet("https://raw.githubusercontent.com/Kinlei/MaterialLua/master/Module.lua"))()
+
+-- Membuat Window Utama dengan nama "Rey Store"
+local X = Material.Load({
+    Title = "Rey Store",
+    Style = 1,
+    Size = Vector2.new(400, 350),
+    Theme = "Dark",
+    UpdateBlur = true
+})
+
+-- ==========================================================
+-- LIVE RAINBOW BACKGROUND EFFECT
+-- ==========================================================
+task.spawn(function()
+    local success, coreGui = pcall(function() return game:GetService("CoreGui") end)
+    local targetGui = success and coreGui or game:GetService("Players").LocalPlayer:WaitForChild("PlayerGui")
+    
+    -- Menunggu UI Material muncul di game
+    local screenGui = targetGui:WaitForChild("Material", 5)
+    if screenGui then
+        local mainFrame = screenGui:FindFirstChild("Main")
+        if mainFrame then
+            -- Mengubah semua elemen background menjadi rainbow
+            while task.wait() do
+                for i = 0, 1, 0.005 do
+                    if mainFrame and mainFrame:IsA("GuiObject") then
+                        local rainbowColor = Color3.fromHSV(i, 0.7, 0.2) -- Warna pelangi agak gelap agar teks terbaca
+                        
+                        mainFrame.BackgroundColor3 = rainbowColor
+                        
+                        -- Mengubah warna container/konten di dalamnya jika ada
+                        local content = mainFrame:FindFirstChild("Content")
+                        if content then
+                            content.BackgroundColor3 = rainbowColor
+                        end
+                    else
+                        break
+                    end
+                    task.wait(0.02)
+                end
+            end
+        end
+    end
+end)
+-- ==========================================================
+
+-- HALAMAN UTAMA SCRIPT (Sesuai dengan gambar image_700722.png)
+local Y = X.New({
+    Title = "Auto MS"
+})
+
+-- Menambahkan teks statistik seperti di gambar
+local SisaMS = Y.Label({ Text = "Sisa MS: 0" })
+local Space1 = Y.Label({ Text = "----------------------------------------" })
+local MSJadi = Y.Label({ Text = "MS Sudah Jadi:" })
+local Small = Y.Label({ Text = "Small: 0" })
+local Medium = Y.Label({ Text = "Medium: 0" })
+local Large = Y.Label({ Text = "Large: 0" })
+local Space2 = Y.Label({ Text = "----------------------------------------" })
+local Water = Y.Label({ Text = "Water: 0" })
+local Sugar = Y.Label({ Text = "Sugar Block Bag: 0" })
+local Gelatin = Y.Label({ Text = "Gelatin: 0" })
+
+-- Tombol Utama untuk Start AutoMS
+local StartBtn = Y.Button({
+    Text = "Start AutoMS",
+    Callback = function()
+        -- Masukkan fungsi/script auto cook marshmallow asli milik Jawa Hub di sini jika kamu punya kodenya
+        print("AutoMS Diaktifkan oleh Rey Store")
+    end
+})
